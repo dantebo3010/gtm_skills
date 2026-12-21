@@ -8,21 +8,21 @@ Instead of giving you generic marketing advice, it interviews you like a real ag
 
 ## Setup (Pick Your Tool)
 
-You only need **Python 3** and **Git** installed. Replace `<REPO_URL>` with this repository's GitHub URL.
+You only need **Python 3** and **Git** installed.
 
 ### Antigravity
 ```bash
 # macOS / Linux
-git clone <REPO_URL> ~/.gemini/config/plugins/gtm-agency
+git clone https://github.com/phaneendra2429/gtm_skills.git ~/.gemini/config/plugins/gtm-agency
 
 # Windows (PowerShell)
-git clone <REPO_URL> "$env:USERPROFILE\.gemini\config\plugins\gtm-agency"
+git clone https://github.com/phaneendra2429/gtm_skills.git "$env:USERPROFILE\.gemini\config\plugins\gtm-agency"
 ```
 Restart or start a new chat—the **0-to-1,000 GTM Agency** plugin turns on automatically.
 
 ### Claude Code
 ```bash
-git clone <REPO_URL> /tmp/gtm-agency
+git clone https://github.com/phaneendra2429/gtm_skills.git /tmp/gtm-agency
 mkdir -p ~/.claude/skills ~/.claude/agents
 cp -r /tmp/gtm-agency/skills/* ~/.claude/skills/
 cp /tmp/gtm-agency/agents/*.md ~/.claude/agents/
@@ -30,7 +30,7 @@ cp /tmp/gtm-agency/agents/*.md ~/.claude/agents/
 
 ### OpenAI Codex
 ```bash
-git clone <REPO_URL> /tmp/gtm-agency
+git clone https://github.com/phaneendra2429/gtm_skills.git /tmp/gtm-agency
 mkdir -p ~/.codex/skills
 cp -r /tmp/gtm-agency/skills/* ~/.codex/skills/
 ```
@@ -38,7 +38,7 @@ cp -r /tmp/gtm-agency/skills/* ~/.codex/skills/
 ### Codestral / Mistral (or any other AI coding tool)
 Clone this repo into your project's skills folder (`.agents/skills/` or your tool's custom instructions folder):
 ```bash
-git clone <REPO_URL> /tmp/gtm-agency
+git clone https://github.com/phaneendra2429/gtm_skills.git /tmp/gtm-agency
 mkdir -p .agents/skills
 cp -r /tmp/gtm-agency/skills/* .agents/skills/
 ```
