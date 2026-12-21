@@ -1,0 +1,11 @@
+{
+  "name": "gtm-agency",
+  "displayName": "0-to-1,000 GTM Agency",
+  "version": "1.0.0",
+  "description": "Six Master Role Go-To-Market (GTM) agency plugin for taking any product from 0 to 1,000 customers: founder discovery, MVS positioning, 50-hook creative engine, single-channel demand gen, GTM engineering, consultative closing, and RevOps LTGP:CAC governance.",
+  "suggestedPrompts": [
+    "Run a full 0-to-1,000 GTM engagement for my product — start by interviewing me like a real agency",
+    "Audit my product positioning, ICP, pricing, and build a One-Page GTM Play Card",
+    "Run a 50-hook cram session and build a single-channel Broadway Show launch plan for my product"
+  ]
+}
