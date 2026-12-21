@@ -1,14 +1,33 @@
 # 0-to-1,000 Customer GTM Agency
 
-Turn your AI coding agent into a **full Go-To-Market (GTM) team** for any product.
+**Turn your AI coding agent into a 6-specialist Go-To-Market team—interviewing you, researching competitors, and shipping your Play Card, 50 ad hooks, target account CSVs, and RevOps math from 0 to 1,000 customers.**
 
-Instead of giving you generic marketing advice, it interviews you like a real agency, learns everything about your product, researches your market, and helps you take your product from **0 to your first 1,000 customers**—step by step.
+[![License](https://img.shields.io/badge/License-Apache_2.0-10B981.svg)](LICENSE)
+[![Python 3](https://img.shields.io/badge/Python-3.10+-6366F1.svg)](https://www.python.org/)
+[![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-0F172A.svg)](#quickstart-1-line-install)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10B981.svg)](#contributing)
+
+![0-to-1,000 GTM Agency Demo](assets/demo.gif)
 
 ---
 
-## Setup (Pick Your Tool)
+## Quickstart (1-Line Install)
 
-You only need **Python 3** and **Git** installed.
+Requires **Git** and **Python 3**.
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/phaneendra2429/gtm_skills/main/install.sh | bash
+```
+*(Auto-detects your tool. To target one explicitly, append `-s -- --tool antigravity` — or `claude`, `codex`, `cursor`.)*
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/phaneendra2429/gtm_skills/main/install.ps1 | iex
+```
+
+<details>
+<summary>Manual git clone instructions (Antigravity, Claude Code, OpenAI Codex, Cursor / Mistral)</summary>
 
 ### Antigravity
 ```bash
@@ -35,30 +54,41 @@ mkdir -p ~/.codex/skills
 cp -r /tmp/gtm-agency/skills/* ~/.codex/skills/
 ```
 
-### Codestral / Mistral (or any other AI coding tool)
-Clone this repo into your project's skills folder (`.agents/skills/` or your tool's custom instructions folder):
+### Cursor / Codestral / Mistral (or any other AI coding tool)
+Clone into your project's `.agents/skills/` folder:
 ```bash
 git clone https://github.com/phaneendra2429/gtm_skills.git /tmp/gtm-agency
 mkdir -p .agents/skills
 cp -r /tmp/gtm-agency/skills/* .agents/skills/
 ```
-If your tool uses a single rules/prompt file, you can also point it directly to `skills/gtm-agency/SKILL.md`.
+If your tool uses a single rules/prompt file, point it directly to `skills/gtm-agency/SKILL.md`.
+
+</details>
 
 ---
 
-## How to Use It
+## How It Works
 
-1. Open your product folder (or any empty folder) in your AI tool.
+1. Open your product folder (or an empty folder) in your AI coding tool.
 2. Start a chat and say:
 
    > **"Run a 0-to-1,000 GTM plan for my product. Start by interviewing me."**
 
-3. Answer the questions (3–5 at a time). It will read your codebase or website if you share one, research your competitors, and save every deliverable in a neat folder for your product.
+3. Answer 3–5 questions at a time. It reads your codebase or website, researches competitors, and saves every deliverable in `gtm-workspace/`.
 4. Review and approve the **One-Page GTM Play Card** before moving into ads, content, or outreach.
+
+```mermaid
+flowchart LR
+    A["1. Foundation<br/>gtm-strategist"] --> B["2. Copy & Hooks<br/>gtm-hook-content"]
+    B --> C["3. Data & Tools<br/>gtm-engineer"]
+    C --> D["4. Channel Plan<br/>gtm-channel-demand"]
+    D --> E["5. Sales & Closing<br/>gtm-consultative-closer"]
+    E --> F["6. RevOps & Scale<br/>gtm-revops-expansion"]
+```
 
 ### Commands by Stage
 
-You can run the full journey with `gtm-agency`, or jump straight into any stage using its skill/command name:
+Run the full journey with `gtm-agency`, or jump straight into any stage:
 
 | Stage | Command / Skill | What It Does | Example Prompt |
 | :--- | :--- | :--- | :--- |
@@ -84,7 +114,7 @@ You can run the full journey with `gtm-agency`, or jump straight into any stage 
 ### 2. Write High-Converting Copy & Content
 - **Ad Library Research:** Looks at long-running competitor ads to see what hooks are already working in your market.
 - **50-Hook Cram Session:** Generates 50 ready-to-test hooks (40 proven angles + 10 fresh experiments) tailored to cold and warm buyers.
-- **Simple, Clear Writing:** Automatically checks your headlines and landing pages so they read at a simple 3rd-grade level—no corporate buzzwords.
+- **Simple, Clear Writing:** Automatically checks your headlines and landing pages (`readability_check.py`) so they read at a simple 3rd-grade level—no corporate buzzwords.
 - **Full Assets:** Drafts landing page copy, outreach messages, ad variations, and helpful content guides.
 
 ### 3. Pick One Channel & Build Real Pipeline
@@ -93,7 +123,7 @@ You can run the full journey with `gtm-agency`, or jump straight into any stage 
 
 ### 4. Build Prospect Lists & Free Lead-Gen Tools
 - **Target Account List:** Researches real companies that fit your ideal buyer, scores them, and exports a clean CSV ready for outreach.
-- **Interactive Lead Magnets:** Can actually **code** free mini-tools for your site—like a grader, ROI calculator, or quick audit tool—to attract leads automatically.
+- **Interactive Lead Magnets:** Can **code** free mini-tools for your site—like a grader, ROI calculator, or quick audit tool—to attract leads automatically.
 - **AI Workflow Blueprints:** Designs human-reviewed inbound lead triage, outbound research helpers, and call-review checklists.
 
 ### 5. Close More Customers
@@ -101,10 +131,20 @@ You can run the full journey with `gtm-agency`, or jump straight into any stage 
 - **Qualification Checklist:** Helps you spot serious buyers early so you don't waste weeks on dead deals.
 
 ### 6. Track Real Profit & Scale Safely
-- **Unit Economics Check:** Calculates your true profit per customer (after delivery costs), how fast you earn back your marketing spend, and how many leads you need each week to hit your goal.
+- **Unit Economics Check:** Calculates your true profit per customer (`unit_economics.py`), how fast you earn back your marketing spend, and how many leads you need each week to hit your goal.
 - **Proof & Expansion:** Sets up Day 1 / 30 / 60 / 90 customer check-ins to turn real results into strong case studies, and spots what will break first before you scale.
 
 ### 7. Guided Portal & Account Setup (When Using a Browser-Enabled Tool)
 If your AI tool has a built-in browser (like Antigravity), it can also help you **inside real websites**—researching ad libraries, drafting ad campaigns or CRM stages, and walking you through setting up new accounts.
 
 **Safety First:** It will **always pause and hand control to you** before creating an account, entering passwords or 2FA codes, solving a CAPTCHA, adding a credit card, approving ad spend, or sending live messages to real people.
+
+---
+
+## Contributing
+
+Contributions are welcome! Check out the [`good first issue`](https://github.com/phaneendra2429/gtm_skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) list to get started, and run the test suite before opening a PR:
+
+```bash
+python -m unittest discover -s tests -v
+```
